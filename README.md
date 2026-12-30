@@ -4,7 +4,9 @@
 
 **[Download for Windows x64](https://github.com/werewolfmedia-tech/Gracebound/releases/download/v1.0.1/Gracebound-Setup-1.0.1-Windows-x64.exe)** · [Verify the installer](https://github.com/werewolfmedia-tech/Gracebound/releases/download/v1.0.1/Gracebound-Setup-1.0.1-SEND-SEPARATELY.txt) · [Release notes](https://github.com/werewolfmedia-tech/Gracebound/releases/tag/v1.0.1)
 
-![Gracebound overview with an example Hero, recommended next level, equipment and build progress](docs/preview.png)
+**[▶ Watch the 20-second walkthrough](https://werewolfmedia-tech.github.io/Gracebound/)** · [Download MP4](https://github.com/werewolfmedia-tech/Gracebound/releases/download/v1.0.1/Gracebound-20s.mp4) · [View full-size screenshot](docs/preview.png)
+
+[![Play the Gracebound walkthrough. The overview shows an example Hero, suggested next level, equipment and build progress.](docs/preview.png)](https://werewolfmedia-tech.github.io/Gracebound/ "Watch the 20-second Gracebound walkthrough")
 
 - Pick one of 20 preset goals or customize your own. See missing gear, rune costs and the materials you still need for upgrades.
 - Compare loadouts for damage, survival, balanced PvE or PvP. Pin your favorite weapon and decide whether to include your storage chest.
