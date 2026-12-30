@@ -5,7 +5,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $files = @(
     'Gracebound.exe', 'README.md',
-    'docs/preview.png', 'docs/sources.md',
+    'docs/preview.png', 'docs/paypal-qr.png', 'docs/sources.md',
     'docs/Cinzel-OFL.txt', 'docs/weapon-data-license.txt', 'docs/guide-license.txt',
     'docs/dotnet-license.txt', 'docs/dotnet-notices.txt', 'docs/desktop-license.txt',
     'docs/webview2-license.txt', 'docs/webview2-notice.txt'

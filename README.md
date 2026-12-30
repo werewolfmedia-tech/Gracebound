@@ -88,6 +88,12 @@ Automatic backups start **off**. **Settings → Back up now** creates a manual c
 
 If the save is missing, create a character in the Steam PC game or choose a supported file. A persistent format or checksum warning means the app could not confirm the file is complete and compatible. Wait for the game to finish saving and try again. Console saves, modified save containers and Seamless Co-op formats are outside this build. The executable targets Windows x64. If the host runtime is missing, install Microsoft's [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
+## Support Gracebound
+
+If you enjoy Gracebound and would like to support my work, you can [donate via PayPal](https://www.paypal.com/qrcodes/managed/8d4c940d-5861-4f04-ad86-0fae268c9d1b?utm_source=consweb_more) or scan the QR code below. Thank you!
+
+<a href="https://www.paypal.com/qrcodes/managed/8d4c940d-5861-4f04-ad86-0fae268c9d1b?utm_source=consweb_more"><img src="docs/paypal-qr.png" width="200" alt="Scan or click to donate to Gracebound via PayPal"></a>
+
 ## Feedback and credits
 
 If you [report a problem](https://github.com/werewolfmedia-tech/Gracebound/issues), include the app version, Windows version, what you tried and what happened. Keep save files, backup folders and journals private. Crop or redact account names, file paths and Steam IDs in screenshots.
