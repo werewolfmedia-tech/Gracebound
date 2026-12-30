@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1210">
+  <title>Gracebound in 20 seconds | Elden Ring build tracker</title>
+  <meta name="description" content="Watch Gracebound plan the next level, calculate rune costs and compare gear from a sample Elden Ring save.">
+  <link rel="canonical" href="https://werewolfmedia-tech.github.io/Gracebound/">
+  <meta property="og:title" content="Gracebound in 20 seconds">
+  <meta property="og:description" content="See how this unofficial Elden Ring companion helps you plan your next level with gear you already own.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:url" content="https://werewolfmedia-tech.github.io/Gracebound/">
+  <meta property="og:image" content="https://werewolfmedia-tech.github.io/Gracebound/poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Strength or Vigor? Gracebound, an Elden Ring build companion.">
+  <meta property="og:video" content="https://werewolfmedia-tech.github.io/Gracebound/Gracebound-20s.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      color: #f7f3e5;
+      background: radial-gradient(ellipse at 54% 15%, #223129 0, #0c1512 54%, #080e0d 95%);
+      min-height: 100vh;
+      min-height: 100svh;
+      font: 1rem/1.5 system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main { width: min(1060px, 93%, max(650px, (100svh - 220px) * 16 / 9)); padding: 1.5rem 0 2rem; min-width: 0 }
+    header, footer { display: flex; gap: 1rem; align-items: center; justify-content: space-between }
+    header { margin-bottom: 1.05rem }
+    h1 { font: 400 clamp(1.4rem, 3vw, 2.1rem)/1.2 Georgia, serif; margin: 0; text-wrap: balance }
+    a, summary { color: #f4d598; text-decoration: none; text-underline-offset: .26em; cursor: pointer }
+    a:hover, summary:hover { text-decoration: underline }
+    :focus-visible { outline: 3px solid #ffe7ac; outline-offset: 4px }
+    header a { flex: none; font-weight: 600 }
+    .film { position: relative; overflow: hidden; background: #060c0a; border-radius: 12px;
+      box-shadow: 0 0 0 1px #d0b67470, 0 18px 55px #0007; isolation: isolate }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9 }
+    video:focus-visible { outline-offset: -4px }
+    #play { position: absolute; inset: 0; border: none; background: transparent; cursor: pointer;
+      color: #ffdd9b; text-align: center; padding: 0 }
+    #play:focus-visible { outline-offset: -4px }
+    #play svg { width: clamp(52px, 10%, 95px); vertical-align: middle;
+      background: #08110fe6; border: 2px solid currentColor; border-radius: 50%; box-shadow: 0 0 24px #0006 }
+    #play:hover svg, #play:focus-visible svg { color: #0d1714; background: #ffdfa4; border-color: #ffdfa4 }
+    footer { flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; position: relative }
+    .install { background: #f0cf8d; color: #101915; padding: .78rem 1.2rem; border-radius: 7px; font-weight: 680 }
+    .install:hover { background: #ffe1a7; text-decoration: none }
+    .tools { display: flex; align-items: center; gap: 1.45rem; flex-wrap: wrap; font-size: .95rem }
+    details { margin-top: 1rem; max-width: 76ch; color: #ccd5cf }
+    summary { font-size: .95rem; width: fit-content }
+    p { margin: .6rem 0 }
+    @media (max-width: 680px) {
+      main { width: 92%; padding-block: 1.3rem }
+      header a { font-size: .9rem }
+      footer { flex-direction: column; align-items: stretch }
+      .install { text-align: center }
+      .tools { justify-content: space-between; gap: .5rem }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      main { width: min(92%, 132vh) }
+      body { align-items: start }
+      header, footer { margin-block: .5rem }
+      main { padding-block: .35rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Gracebound in 20 seconds</h1>
+      <a href="https://github.com/werewolfmedia-tech/Gracebound">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="film">
+      <video id="walkthrough" aria-label="Gracebound walkthrough with narration and open captions"
+             width="1920" height="1080" poster="poster.jpg" controls playsinline preload="metadata">
+        <source src="Gracebound-20s.mp4" type="video/mp4">
+        <a href="Gracebound-20s.mp4">Open the 20-second video</a>
+      </video>
+      <button id="play" aria-label="Play the Gracebound walkthrough" type="button" hidden>
+        <svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true"><path d="M28 20 54 36 28 52Z"/></svg>
+      </button>
+    </div>
+    <footer>
+      <a class="install" href="https://github.com/werewolfmedia-tech/Gracebound/releases/tag/v1.0.1">Get Gracebound for Windows</a>
+      <div class="tools">
+        <span>Steam · Windows x64</span>
+        <a href="https://github.com/werewolfmedia-tech/Gracebound/releases/download/v1.0.1/Gracebound-20s.mp4">Download MP4</a>
+      </div>
+    </footer>
+    <details>
+      <summary>Read the transcript</summary>
+      <p>Strength or Vigor? Gracebound reads your Elden Ring save without changing it.
+        Choose a build to track. See where to put your next point, and how many runes you’ll need.
+        Compare loadouts using gear you already own.</p>
+      <p>In this example, Ashwyn tracks the Colossal Champion build. Raising Strength from 61 to 62 costs
+        95,605 runes. The optimizer compares a Heavy Giant-Crusher for damage with a Heavy Claymore
+        and Brass Shield for survival.</p>
+    </details>
+  </main>
+  <script>
+    const video = document.getElementById('walkthrough');
+    const play = document.getElementById('play');
+    function showControls() {
+      play.hidden = true;
+      video.controls = true;
+    }
+    if (video.canPlayType('video/mp4')) {
+      video.controls = false;
+      play.hidden = false;
+      video.addEventListener('play', showControls, {once: true});
+      video.addEventListener('error', showControls, {once: true});
+      play.addEventListener('click', () => {
+        showControls();
+        video.focus({preventScroll: true});
+        video.play().catch(() => video.focus());
+      });
+    }
+  </script>
+</body>
+</html>
