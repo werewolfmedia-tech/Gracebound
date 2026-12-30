@@ -1,0 +1,32 @@
+GRACEBOUND  |  WINDOWS x64
+An unofficial build and inventory companion for Elden Ring on Steam
+
+1. Extract the ZIP if you received one. Open the Gracebound executable.
+   No setup wizard, administrator access or separate .NET installation is needed.
+   If Microsoft WebView2 is missing, the app offers to open Microsoft's
+   download page. Install the Evergreen Runtime and reopen Gracebound.
+
+2. Choose your character at the top right. Gracebound looks under
+   %APPDATA%\EldenRing for your own Steam save. To select a different file,
+   go to Settings > Choose file and find ER0000.sl2. You don't need to
+   give the app your Steam password or select your game installation.
+
+3. Choose a goal in Build library, then open Loadout optimizer to compare
+   gear you own. Leave the app open while you play. It refreshes when
+   Elden Ring writes a new save. Press F1 for help and credits.
+
+F1        Quick start and licenses
+F5        Check for a new save
+Ctrl + F  Search inventory
+
+The app reads saves without changing them. It keeps your progress history,
+custom builds and optional backups on your own PC in %LOCALAPPDATA%\Gracebound.
+Automatic backups are off unless you enable them. The app contains no player
+save data. Share the executable alone or the original ZIP.
+
+This independent build is unsigned. Windows may show an unknown publisher
+warning. Only run files you trust. Keep Windows protections enabled.
+
+Official WebView2 download
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section
+

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Standard MSI actions only. The interactive setup app manages optional
+       certificate consent, never the MSI and never its repair or uninstall. -->
+  <Package Name="Gracebound" Manufacturer="Gracebound Friends" Version="1.0.1"
+           ProductCode="{211300E8-6B98-4FFF-ACBE-E679AE0D3083}"
+           UpgradeCode="{49B6AE38-0D04-46FE-8F27-43E960559ECD}"
+           Scope="perUser" InstallerVersion="500" Compressed="yes" Language="1033">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Gracebound is installed."
+                  Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="Gracebound.ico" SourceFile="app\Gracebound.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Gracebound.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="ARPCOMMENTS" Value="Read-only Elden Ring character and inventory companion" />
+    <Launch Condition="NOT ALLUSERS" Message="Gracebound installs only for the current user." />
+    <Launch Condition="VersionNT64" Message="Gracebound requires 64-bit Windows." />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Gracebound">
+          <Component Id="AppFiles" Guid="{98203B74-29DA-4CA3-8F7C-E020B0533FE0}">
+            <File Id="GraceboundApp" Name="Gracebound.exe" Source="Share\Signed\Gracebound-1.0.1-Windows-x64-signed.exe" />
+            <RegistryValue Root="HKCU" Key="Software\Gracebound\Setup" Name="InstallPath"
+                           Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+            <RemoveFolder Id="AppFolder" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="{B9F8089E-8269-4D02-BF4E-BF63CB03AA92}">
+        <Shortcut Id="GraceboundDesktop" Name="Gracebound"
+                  Target="[#GraceboundApp]" WorkingDirectory="INSTALLFOLDER" Icon="Gracebound.ico"
+                  Description="Open Gracebound, your Elden Ring build companion" />
+        <RegistryValue Root="HKCU" Key="Software\Gracebound\Setup" Name="Desktop"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartShortcut" Guid="{9CDCFFED-158E-4483-ADE7-7C301C273D5B}">
+        <Shortcut Id="GraceboundStart" Name="Gracebound" Target="[#GraceboundApp]"
+                  WorkingDirectory="INSTALLFOLDER" Icon="Gracebound.ico"
+                  Description="Open Gracebound, your Elden Ring build companion" />
+        <RegistryValue Root="HKCU" Key="Software\Gracebound\Setup" Name="StartMenu"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="GraceboundFeature" Title="Gracebound" Level="1">
+      <ComponentRef Id="AppFiles" />
+      <ComponentRef Id="DesktopShortcut" />
+      <ComponentRef Id="StartShortcut" />
+    </Feature>
+  </Package>
+</Wix>

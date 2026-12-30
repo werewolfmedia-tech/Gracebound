@@ -1,0 +1,38 @@
+GRACEBOUND  |  {VERSION}  |  WINDOWS x64
+Unofficial build and inventory companion for Elden Ring on Steam
+
+Before opening the app
+----------------------
+1. Use Extract All to unpack the ZIP. Ask the sender for the SHA-256
+   fingerprints through a separate channel you already trust.
+
+2. Follow VERIFY-AND-TRUST.txt to check the files. The signature is
+   self-signed. Checking this release does not require installing anything.
+   Permanent trust is optional and affects more than just this file.
+
+3. If the checks pass and you trust the source, open
+   {EXE}
+   Leave Windows protections on. If Windows blocks the file, stop and ask
+   the sender or your device administrator for help.
+
+Using Gracebound
+----------------
+Choose your character at the top right. The tracker finds your own Steam
+save. If needed, select Settings > Choose file and look for ER0000.sl2
+under %APPDATA%\EldenRing in your Steam ID folder.
+
+Pick a goal in Build library. Open Loadout optimizer to compare owned gear.
+Keep Gracebound open while you play. It refreshes when the game saves.
+
+F1        Quick start and licenses
+F5        Check for a new save
+Ctrl + F  Search inventory
+
+The tracker reads game saves without changing them. History, personal
+builds and optional backups stay under %LOCALAPPDATA%\Gracebound.
+Automatic backups start off. No Steam credentials are required.
+
+The desktop runtime is bundled. If Microsoft WebView2 is missing, install
+the Evergreen Runtime from Microsoft and reopen Gracebound.
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section
+

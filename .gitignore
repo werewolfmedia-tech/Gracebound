@@ -1,0 +1,42 @@
+# Build output and local releases
+**/bin/
+**/obj/
+.work/
+/Share/
+*.exe
+*.msi
+*.zip
+*.pdb
+*.wixpdb
+
+# Save files, player data and local audit records
+*.sl2*
+*.co2*
+Backups/
+WebView/
+journal.json
+source.json
+*.previous
+fixture.json
+/docs/Gracebound-*-privacy-audit.md
+/docs/Gracebound-*-privacy-audit.sha256
+
+# Signing material and local secrets
+.env
+.env.*
+!.env.example
+*.cer
+*.pem
+*.snk
+*.pfx
+*.p12
+*.key
+*.pvk
+
+# Local development files
+*.dmp
+*.user
+.vs/
+*.log
+node_modules/
+

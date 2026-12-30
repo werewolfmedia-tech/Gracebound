@@ -1,0 +1,80 @@
+GRACEBOUND  |  {VERSION}  |  HOW TO CHECK THE SIGNATURE
+
+The publisher name is Gracebound Friends (self-signed). No third party
+has verified that name. The DigiCert timestamp records when the file was
+signed. It does not vouch for the publisher or the safety of the app.
+
+A. Check this release without changing Windows trust
+---------------------------------------------------
+Ask the sender for the verification note using a second channel you already
+trust, such as a call or a separate conversation with a known contact.
+Do not rely on a name or checksum that came only from the same ZIP.
+
+1. In File Explorer, open the extracted folder containing the EXE and CER.
+   Click the address bar, type powershell and press Enter. A normal
+   non-administrator window is sufficient.
+
+2. Copy these three read-only commands into PowerShell, one line at a time.
+
+(Get-FileHash -LiteralPath '.\Gracebound-Friends.cer' -Algorithm SHA256).Hash
+
+(Get-FileHash -LiteralPath '.\{EXE}' -Algorithm SHA256).Hash
+
+(Get-AuthenticodeSignature -LiteralPath '.\{EXE}').SignerCertificate.Thumbprint
+
+3. Match all 64 characters of each SHA-256 value and all 40 characters
+   of the Windows thumbprint against the sender's separate note. You can
+   ignore spaces and capitalization. A missing value, unexpected name,
+   different hash or missing signature means STOP. Do not open the app
+   or install the certificate. Contact the sender.
+
+4. If everything matches and you trust the source, you have verified the
+   exact files the sender identified. You can stop here and leave the
+   Windows certificate stores untouched. File hashes show that the bytes
+   match. They do not prove the program is safe.
+
+B. Optional Windows trust for your account
+-----------------------------------------
+Skip this section if you only want to verify one release. Adding a root
+is a security decision. It can let Windows trust other software signed
+with this key, including future builds. Proceed only on a personal PC if
+you know and trust the key owner, and only after completing section A.
+On a managed device, contact the administrator instead.
+
+1. Double-click Gracebound-Friends.cer. On the Details tab, select
+   Thumbprint and compare every digit with the Windows thumbprint in the
+   separate note. The file contains only a public certificate. You should
+   never receive a PFX, a private key or a password request.
+
+2. On General, select Install Certificate. Choose Current User, then Next.
+   Do not choose Local Machine. If that is your only option, cancel.
+
+3. Choose "Place all certificates in the following store", then Browse.
+   Choose "Trusted Root Certification Authorities", then OK, Next, Finish.
+
+4. Read the Windows security prompt. Check the name and entire thumbprint
+   again. Accept only if they match and you want persistent trust. If the
+   import is blocked or anything looks different, cancel and stop.
+
+5. Close and reopen PowerShell in the extracted folder. Run this line.
+
+Get-AuthenticodeSignature -LiteralPath '.\{EXE}' | Format-List Status,StatusMessage
+
+   The expected status after import is Valid. If it differs, stop, remove
+   the certificate as shown below and ask for help. Windows SmartScreen or
+   device policies may still warn or block the app. Keep those protections
+   enabled. Local trust is different from public publisher verification.
+
+C. Remove the optional trust later
+----------------------------------
+1. Close Gracebound. Press Win + R, type certmgr.msc and press Enter.
+2. In Certificates - Current User, open Trusted Root Certification
+   Authorities > Certificates. Find Gracebound Friends (self-signed).
+3. Double-click it, open Details > Thumbprint and check the full value
+   against the note you saved. If you cannot identify it, stop.
+4. Close that dialog. Right-click only the matching certificate, select
+   Delete and confirm. Removing the app alone does not remove trust.
+
+Keep the verification note for future checks. If a new certificate ever
+appears, verify it separately with the sender before considering trust.
+

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Gracebound-Setup</AssemblyName>
+    <RootNamespace>GraceboundSetup</RootNamespace>
+    <StartupObject>GraceboundSetup.Program</StartupObject>
+    <Version>1.0.1</Version>
+    <Company>Gracebound Friends</Company>
+    <Product>Gracebound</Product>
+    <Description>Gracebound setup for Windows</Description>
+    <ApplicationIcon>..\app\Gracebound.ico</ApplicationIcon>
+    <ApplicationManifest>setup.manifest</ApplicationManifest>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/Gracebound/installer</PathMap>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <NuGetAudit>false</NuGetAudit>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\app\ui\valley.png" Link="valley.png" />
+    <Resource Include="..\app\Gracebound.ico" Link="Gracebound.ico" />
+    <EmbeddedResource Include="..\.work\setup\Gracebound.msi" LogicalName="Gracebound.msi" />
+    <EmbeddedResource Include="..\Share\Signed\Gracebound-Friends.cer" LogicalName="Gracebound-Friends.cer" />
+    <Compile Include="..\.work\setup\Pins.g.cs" Link="Pins.g.cs" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(SetupTests)'=='true'">
+    <StartupObject>GraceboundSetup.SetupTests</StartupObject>
+    <AssemblyName>Gracebound-Setup-Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SetupTests)'=='true'">
+    <Compile Include="..\tools\SetupTests.cs" Link="SetupTests.cs" />
+  </ItemGroup>
+</Project>
